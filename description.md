@@ -3,7 +3,7 @@
 ## 复制这一行，粘到 GitHub 的 About 描述框
 
 ```
-在 DSH 桌面端里直接打开 chat.deepseek.com：会话视图标签、左上角面板、主区域面板三个入口共享同一个已登录页面，切走不卸载、重启保持登录；只放行 deepseek.com，外链交系统浏览器；零宿主侧代码、零注入、不代发请求。桌面端专用。English README: README.en.md
+在 DSH 桌面端里直接打开 chat.deepseek.com：从左上角面板列一个入口打开，主区域面板展示同一个已登录页面，切走不卸载、重启保持登录；只放行 deepseek.com，外链交系统浏览器；零宿主侧代码、零注入、不代发请求。桌面端专用。English README: README.en.md
 ```
 
 ## 关于「描述开头的跳转链接」
@@ -26,13 +26,13 @@ GitHub **只把扩展名为 `.md` 的文件渲染成 Markdown**。`README.md.en`
 中文（约 60 字）：
 
 ```
-在 DSH 桌面端里直接打开 chat.deepseek.com，三处入口共享同一个已登录页面。零注入、零代发请求。
+在 DSH 桌面端里直接打开 chat.deepseek.com，一个入口、一个已登录页面。零注入、零代发请求。
 ```
 
 English（about 200 chars）：
 
 ```
-chat.deepseek.com inside DSH Desktop: three entry points share one signed-in page. No injected scripts, no replayed requests, no host-side code.
+chat.deepseek.com inside DSH Desktop: one entry, one signed-in page. No injected scripts, no replayed requests, no host-side code.
 ```
 
 ## 建议同时设置的仓库设置

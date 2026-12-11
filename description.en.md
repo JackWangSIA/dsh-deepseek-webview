@@ -3,7 +3,7 @@
 ## Copy this line into the About box on GitHub
 
 ```
-chat.deepseek.com right inside DSH Desktop: a session-view tab, a top-left rail button and a main-area panel all share one signed-in page that survives panel switches and restarts; deepseek.com only, external links go to the system browser; zero host-side code, zero injection, zero replayed requests. Desktop only. 中文说明: README.md
+chat.deepseek.com right inside DSH Desktop: one globe button in the left panel rail opens a main-area panel showing one signed-in page that survives panel switches and restarts; deepseek.com only, external links go to the system browser; zero host-side code, zero injection, zero replayed requests. Desktop only. 中文说明: README.md
 ```
 
 ## About the "link at the start of the description"
@@ -26,13 +26,13 @@ GitHub **only renders files whose extension is `.md` as Markdown**. `README.md.e
 English (about 200 chars):
 
 ```
-chat.deepseek.com inside DSH Desktop: three entry points share one signed-in page. No injected scripts, no replayed requests, no host-side code.
+chat.deepseek.com inside DSH Desktop: one entry, one signed-in page. No injected scripts, no replayed requests, no host-side code.
 ```
 
 中文（约 60 字）：
 
 ```
-在 DSH 桌面端里直接打开 chat.deepseek.com，三处入口共享同一个已登录页面。零注入、零代发请求。
+在 DSH 桌面端里直接打开 chat.deepseek.com，一个入口、一个已登录页面。零注入、零代发请求。
 ```
 
 ## Repository settings worth setting

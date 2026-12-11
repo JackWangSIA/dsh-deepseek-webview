@@ -2,6 +2,27 @@
 
 全部版本均由 AI 生成 / All releases are AI-generated.
 
+## 0.3.3
+
+**变更 / Changed**
+
+- 移除**会话视图标签**入口：不再在每个对话顶部出现「网页端」标签，只保留 DSH 左上角面板列的地球图标入口；点该图标仍会打开主区域面板。
+  Removed the **conversation view tab** entry: no more 网页端 tab above every conversation; only the globe icon in the DSH left panel rail remains, and it still opens the main-area panel.
+
+## 0.3.2
+
+**新功能 / Added**
+
+- 网页端里 DeepSeek 的**深度思考过程默认折叠**：新出现的思考块自动收起，只保留一行「已深度思考 / 思考中」标题，点击标题可随时展开；状态栏会提示一次「已折叠深度思考」。
+  DeepSeek's **thinking process now starts collapsed** in the embedded page: each new thinking block folds down to its one-line title automatically and expands again with a click; the toolbar notes "已折叠深度思考" once.
+
+## 0.3.1
+
+**新功能 / Added**
+
+- 在网页端页面内支持 **Ctrl+滚轮缩放**，行为与浏览器一致：按住 Ctrl 向上滚放大、向下滚缩小，档位 25%–500%，工具栏实时显示百分比；缩放比例会保存，重启 DSH 后沿用。
+  The embedded page now supports **Ctrl+wheel zoom** like a browser: hold Ctrl and scroll up to enlarge, down to shrink, 25%–500%, with the percentage shown in the toolbar and the chosen level remembered across DSH restarts.
+
 ## 0.3.0
 
 **新功能 / Added**
