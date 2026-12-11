@@ -1,6 +1,6 @@
 {
-  "name": "dsh-webview",
-  "version": "0.3.3",
+  "name": "dsh-deepseek-webview",
+  "version": "0.3.4",
   "type": "module",
   "description": "Web panel for DSH Desktop: open DeepSeek Web (chat.deepseek.com) in-app and stay signed in across restarts — no extra browser window. Entirely AI-generated; the Electron user-agent token is dropped so the guest is not flagged as an \"unusual environment\". DSH 桌面端「网页端」面板，内嵌 DeepSeek 网页端并跨重启保持登录，不必另开浏览器；完全由 AI 制作；已剥离 Electron UA 标记以避开「使用环境异常」提示。",
   "author": "AI-generated (DSH agent), 2026",

@@ -2,6 +2,13 @@
 
 全部版本均由 AI 生成 / All releases are AI-generated.
 
+## 0.3.4
+
+**变更 / Changed**
+
+- 项目更名为 `dsh-deepseek-webview`（仓库 `JackWangSIA/dsh-deepseek-webview`），基于原作者 YokiMohan 的 `dsh-webview` 修改。登录快照与缩放设置沿用原有存储键，升级后不需要重新登录。
+  Renamed to `dsh-deepseek-webview` (repo `JackWangSIA/dsh-deepseek-webview`), a derivative of YokiMohan's `dsh-webview`. Stored sign-in snapshots and the zoom level keep their keys, so no re-login after the rename.
+
 ## 0.3.3
 
 **变更 / Changed**

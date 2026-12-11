@@ -1,10 +1,12 @@
 [简体中文](README.md) · [English](README.en.md)
 
-# dsh-webview · Web panel
+# dsh-deepseek-webview · Web panel
 
 Open [chat.deepseek.com](https://chat.deepseek.com) right inside DSH Desktop — no browser switching, no re-login.
 
 > 🤖 **Entirely AI-generated**: code, docs and icon were produced by an AI agent inside DSH, not written line by line by a human.
+
+> 📦 **Origin**: based on [YokiMohan/dsh-webview](https://github.com/YokiMohan/dsh-webview), MIT licensed.
 
 ---
 
@@ -21,9 +23,9 @@ There is **only one page instance**: switch away and back, and the page is still
 
 ## Why this one
 
-Most comparable plugins give you one global panel. What makes dsh-webview different:
+Most comparable plugins give you one global panel. What makes dsh-deepseek-webview different:
 
-| | dsh-webview | Typical embedded browser plugin |
+| | dsh-deepseek-webview | Typical embedded browser plugin |
 | --- | --- | --- |
 | Entry scope | ✅ only in the DSH left panel rail, never injected into every conversation's tab bar | ⚠️ usually a global button |
 | Page persistence | ✅ one instance, never unmounted | ⚠️ rare |
@@ -47,15 +49,15 @@ Most comparable plugins give you one global panel. What makes dsh-webview differ
 DSH Desktop ships its own package manager, **no Node.js install required**:
 
 ```bash
-dsh plugin --profile desktop add dsh-webview
+dsh plugin --profile desktop add github:JackWangSIA/dsh-deepseek-webview
 ```
 
 Restart DSH: a globe icon appears in the top-left rail and a 网页端 tab appears in the session view bar.
 
-Offline install (with `dsh-webview-0.3.3.tgz` on disk):
+Offline install (with `dsh-deepseek-webview-0.3.4.tgz` on disk):
 
 ```bash
-dsh plugin --profile desktop add "C:\path\to\dsh-webview-0.3.3.tgz"
+dsh plugin --profile desktop add "C:\path\to\dsh-deepseek-webview-0.3.4.tgz"
 ```
 
 ---
@@ -116,7 +118,7 @@ The plugin only relies on public client slots (`sidebar.panellist` / `main`) and
 ## Uninstall
 
 ```bash
-dsh plugin --profile desktop remove dsh-webview
+dsh plugin --profile desktop remove dsh-deepseek-webview
 ```
 
 ## Development

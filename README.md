@@ -1,10 +1,12 @@
 [简体中文](README.md) · [English](README.en.md)
 
-# dsh-webview · 网页端
+# dsh-deepseek-webview · 网页端
 
 在 DSH 桌面端里直接打开 [chat.deepseek.com](https://chat.deepseek.com)：不用切浏览器，不用重新登录。
 
 > 🤖 **本插件完全由 AI 制作**：代码、文档、图标均由 DSH 内的 AI agent 生成，未经人工逐行编写。
+
+> 📦 **来源**：基于 [YokiMohan/dsh-webview](https://github.com/YokiMohan/dsh-webview) 修改，遵循 MIT 许可。
 
 ---
 
@@ -21,9 +23,9 @@
 
 ## 为什么选它
 
-同类插件大多只提供一个全局面板。dsh-webview 的差异点：
+同类插件大多只提供一个全局面板。dsh-deepseek-webview 的差异点：
 
-| 维度 | dsh-webview | 常见内嵌方案 |
+| 维度 | dsh-deepseek-webview | 常见内嵌方案 |
 | --- | --- | --- |
 | 入口范围 | ✅ 只在 DSH 左侧面板列出现，不塞进每个对话的标签栏 | ⚠️ 多数为全局按钮 |
 | 页面常驻 | ✅ 一个实例，切走不卸载 | ⚠️ 少见 |
@@ -47,15 +49,15 @@
 桌面端自带包管理器，**不需要自己装 Node.js**：
 
 ```bash
-dsh plugin --profile desktop add dsh-webview
+dsh plugin --profile desktop add github:JackWangSIA/dsh-deepseek-webview
 ```
 
 装完重启 DSH：左上角面板列出现地球图标，会话区标签栏多一个「网页端」。
 
-离线安装（把 `dsh-webview-0.3.3.tgz` 放在本地）：
+离线安装（把 `dsh-deepseek-webview-0.3.4.tgz` 放在本地）：
 
 ```bash
-dsh plugin --profile desktop add "C:\path\to\dsh-webview-0.3.3.tgz"
+dsh plugin --profile desktop add "C:\path\to\dsh-deepseek-webview-0.3.4.tgz"
 ```
 
 ---
@@ -116,7 +118,7 @@ dsh plugin --profile desktop add "C:\path\to\dsh-webview-0.3.3.tgz"
 ## 卸载
 
 ```bash
-dsh plugin --profile desktop remove dsh-webview
+dsh plugin --profile desktop remove dsh-deepseek-webview
 ```
 
 ## 开发
