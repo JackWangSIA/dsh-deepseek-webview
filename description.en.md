@@ -3,7 +3,9 @@
 ## Copy this line into the About box on GitHub
 
 ```
-chat.deepseek.com right inside DSH Desktop: one globe button in the left panel rail opens a main-area panel showing one signed-in page that survives panel switches and restarts; deepseek.com only, external links go to the system browser; zero host-side code, zero injection, zero replayed requests. Desktop only. 中文说明: README.md
+在 DSH 桌面端里直接打开 chat.deepseek.com：左上角一个入口、保持登录、Ctrl+滚轮缩放、深度思考默认折叠。基于 YokiMohan/dsh-webview 修改，MIT 许可。
+
+Note: the About box is in Chinese; the English README is at README.en.md.
 ```
 
 ## About the "link at the start of the description"

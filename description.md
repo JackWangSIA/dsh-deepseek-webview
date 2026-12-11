@@ -3,7 +3,7 @@
 ## 复制这一行，粘到 GitHub 的 About 描述框
 
 ```
-在 DSH 桌面端里直接打开 chat.deepseek.com：从左上角面板列一个入口打开，主区域面板展示同一个已登录页面，切走不卸载、重启保持登录；只放行 deepseek.com，外链交系统浏览器；零宿主侧代码、零注入、不代发请求。桌面端专用。English README: README.en.md
+在 DSH 桌面端里直接打开 chat.deepseek.com：左上角一个入口、保持登录、Ctrl+滚轮缩放、深度思考默认折叠。基于 YokiMohan/dsh-webview 修改，MIT 许可。
 ```
 
 ## 关于「描述开头的跳转链接」
