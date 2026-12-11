@@ -2,133 +2,37 @@
 
 # dsh-deepseek-webview · Web panel
 
-Open [chat.deepseek.com](https://chat.deepseek.com) right inside DSH Desktop — no browser switching, no re-login.
+Open [chat.deepseek.com](https://chat.deepseek.com) right inside DSH Desktop. No extra browser window, no re-login.
 
-> 🤖 **Entirely AI-generated**: code, docs and icon were produced by an AI agent inside DSH, not written line by line by a human.
+![The web panel: the globe icon in the top-left panel rail, chat.deepseek.com filling the main area](assets/screenshot-1.jpg)
 
-> 📦 **Origin**: based on [YokiMohan/dsh-webview](https://github.com/YokiMohan/dsh-webview), MIT licensed.
+## Features
 
----
-
-## One entry point, one page
-
-| Entry | Where | Good for |
-| --- | --- | --- |
-| **Top-left panel rail** | Globe icon beside 插件 / 自动化任务 | Full-screen use, in and out anytime |
-| **Main-area panel** | The full-screen panel the globe opens | Immersive, sidebar still usable |
-
-There is **only one page instance**: switch away and back, and the page is still where you left it. Sign-in state and half-typed messages survive.
-
----
-
-## Why this one
-
-Most comparable plugins give you one global panel. What makes dsh-deepseek-webview different:
-
-| | dsh-deepseek-webview | Typical embedded browser plugin |
-| --- | --- | --- |
-| Entry scope | ✅ only in the DSH left panel rail, never injected into every conversation's tab bar | ⚠️ usually a global button |
-| Page persistence | ✅ one instance, never unmounted | ⚠️ rare |
-| Host-side code | ✅ none (`lib/index.js` is an empty plugin, only there so the loader sees the entry) | ⚠️ usually needed, to move HttpOnly cookies |
-| Page capabilities | ✅ minimal: no file access, no credentials, no replayed requests | ⚠️ varies |
-| Navigation scope | ✅ whitelist `deepseek.com`, anything else goes to the system browser | ⚠️ often unrestricted |
-| Size / deps | ✅ ~22KB single file, zero runtime dependencies, no build step | ⚠️ usually hundreds of KB |
-
-**It never sends requests on your behalf**: no injected scripts, no API polling, no preloading, no proxying. It does exactly one thing — puts the web client into a sandboxed embedded browser.
-
----
-
-## Screenshots
-
-<img src="assets/screenshot-1.jpg" alt="Screenshot: the web panel opened from the top-left rail, chat.deepseek.com filling the main area, toolbar on top" width="1920" height="1025">
-
----
+- **One entry**: click the globe icon in the top-left panel rail to open the full-screen web panel
+- **Stay signed in**: a DSH restart usually needs no re-login
+- **Ctrl + wheel zoom**: resize the page like a browser, and the level is remembered
+- **Thinking collapsed by default**: DeepSeek's reasoning shows as one title line; click to expand it
+- **deepseek.com only**: other links open in your system browser
 
 ## Install
-
-DSH Desktop ships its own package manager, **no Node.js install required**:
 
 ```bash
 dsh plugin --profile desktop add github:JackWangSIA/dsh-deepseek-webview
 ```
 
-Restart DSH: a globe icon appears in the top-left rail and a 网页端 tab appears in the session view bar.
-
-Offline install (with `dsh-deepseek-webview-0.3.4.tgz` on disk):
-
-```bash
-dsh plugin --profile desktop add "C:\path\to\dsh-deepseek-webview-0.3.4.tgz"
-```
-
----
+Restart DSH; the globe icon appears in the top-left panel rail.
 
 ## Usage
 
-1. Click the globe icon in the top-left panel rail to open the **网页端** panel
-2. Sign in to your DeepSeek account once inside the page (after that a DSH restart usually needs no re-login)
-3. The toolbar offers **reload** and **open in browser**
-4. Hold **Ctrl** and scroll the mouse wheel to zoom the embedded page (up to enlarge, down to shrink, 25%–500%); the current percentage is shown in the toolbar and remembered on the next launch
-5. DeepSeek's **thinking process starts collapsed**: only the one-line "已深度思考 / 思考中" title shows, and clicking it expands the reasoning
+1. Click the globe icon
+2. Sign in to your DeepSeek account once
+3. The toolbar offers reload and open-in-browser; hold Ctrl and scroll to zoom
 
-**About the "unusual environment" notice**: DSH Desktop is an Electron container, and DeepSeek's risk control can tell it is not an ordinary browser. This plugin only strips the `Electron/<version>` token from the user agent and keeps every other Chromium fingerprint intact — it does not impersonate another browser or fake a version number. In most cases the notice stops appearing; if it still shows up, just dismiss it. **It does not affect sign-in or chatting.**
+## Notes
 
----
+- Desktop only; the web build of DSH shows an unsupported notice
+- Sign-in data stays on your machine and is never uploaded
 
-## How sign-in survives a restart
+## Origin
 
-The host gives embedded pages an **in-memory partition** (random name, no `persist:` prefix, wiped when the process exits), so the plugin stores a session snapshot itself:
-
-- When the page finishes loading, when the panel is switched away, and when the window closes, it reads the page's `localStorage` and script-readable cookies and stores them in the DSH shell's `localStorage`
-- On the next launch it writes the snapshot back **before the page's own scripts initialise**, reloads at most once, and covers the page meanwhile so you never see a login-page flash
-
-The snapshot is exactly the same kind of data as "remember me" in a browser, **stays on your machine**, is never uploaded and never touches the network. `HttpOnly` cookies are not readable from the page, so in rare cases one extra sign-in is still needed.
-
----
-
-## Known limitations
-
-- **Desktop only**: the web build of DSH has no Electron host, so the panel shows "embedded browser is not available in this environment"
-- **Restricted page capabilities**: camera, microphone, clipboard read and downloads are unavailable by default (host security policy)
-- **Fixed position**: the button sits at the end of the left panel rail
-- **Thinking collapse relies on page labels**: blocks are located by title text such as "已深度思考 / 思考中", so a DeepSeek redesign may need an adjustment
-
----
-
-## Compatibility
-
-| DSH version | Status |
-| --- | --- |
-| 0.2.1-rc.1 and later (desktop) | verified working |
-| Web build of DSH | unsupported (shows a fallback notice) |
-
-The plugin only relies on public client slots (`sidebar.panellist` / `main`) and the host `dshDesktop.browser` bridge. Patch releases within 0.2.x generally need no changes; a major bump may need small adjustments.
-
----
-
-## Implementation notes
-
-- Registers two slots: `sidebar.panellist` (top-left button) and `main` (main-area panel); they share the same `<webview>` instance
-- Acquires a lease and an in-memory partition via `window.dshDesktop.browser.acquire()`, then creates the `<webview>`
-- Keep-alive: the `<webview>` lives in a singleton container on `document.body`; switching panels only toggles `display`, the DOM never leaves, so the page never reloads
-- Navigation whitelist `deepseek.com`; external links go to the system browser (same URL deduplicated within 2 seconds to avoid duplicate prompts)
-- UA: `webview.setUserAgent()` removes only `Electron/x.y.z`, keeping the rest of the Chromium markers
-
----
-
-## Uninstall
-
-```bash
-dsh plugin --profile desktop remove dsh-deepseek-webview
-```
-
-## Development
-
-```
-lib/index.js     host half (empty plugin, only so the loader entry is visible)
-lib/client.js    browser half (slots + webview), loaded through window.__ModuleLoader__
-cordis.patch.yml bundle patch that inserts the entry with id `webview`
-```
-
-## License
-
-MIT © 2026 dsh-webview contributors
+Based on [YokiMohan/dsh-webview](https://github.com/YokiMohan/dsh-webview), MIT licensed. Code, docs and icon are AI-generated.
